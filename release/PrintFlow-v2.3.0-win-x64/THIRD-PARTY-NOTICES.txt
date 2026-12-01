@@ -1,5 +1,7 @@
-﻿PrintFlow 2.1 third-party notices
+﻿PrintFlow third-party notices
 =================================
+
+Full license and notice texts are in the accompanying third-party directory.
 
 PDFtoImage 5.4.0
 Copyright David Sungaila and contributors.

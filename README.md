@@ -6,7 +6,7 @@ PrintFlow 2 是面向 Windows 10/11 x64 的桌面程序，可批量预览和打�
 
 ## 直接使用
 
-从 [v2.3.0 Releases](https://github.com/Rehoshi/PrintFlow/releases/tag/v2.3.0) 获取 Windows x64 版本。便携版解压后直接双击 `PrintFlow.exe`。
+从 [GitHub Releases](https://github.com/Rehoshi/PrintFlow/releases/latest) 获取 Windows x64 版本。便携版解压后直接双击 `PrintFlow.exe`。
 
 安装版会创建开始菜单入口，可选桌面快捷方式，并支持从 Windows 设置中卸载。
 
@@ -48,3 +48,7 @@ dotnet run --project PrintFlow.App -c Release
 - `PrintFlow.App`：Windows 桌面程序。
 - `PrintFlow.SmokeTests`：PDF、图片、页码解析和打印机枚举测试。
 - `PrintFlow.iss`：标准安装包脚本。
+
+## 许可
+
+PrintFlow 自有代码按 [MIT 许可证](LICENSE) 发布。随包提供的第三方组件沿用各自的许可，见 [第三方许可](third-party/)。
