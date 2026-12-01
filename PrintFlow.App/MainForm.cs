@@ -22,6 +22,8 @@ public sealed class MainForm : Form
     private readonly Button _retryButton = new();
     private int _currentPage;
     private int _previewVersion;
+    private int _logoClicks;
+    private long _lastLogoClick;
     private bool _importing;
     private DirectoryInfo? _officeTemp;
     private CancellationTokenSource? _printCancellation;
@@ -77,7 +79,9 @@ public sealed class MainForm : Form
     private void BuildUi()
     {
         var header = new Panel { Dock = DockStyle.Top, Height = 74, BackColor = Color.FromArgb(25, 40, 68) };
-        header.Controls.Add(new PictureBox { Image = _headerIcon, SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(22, 14, 46, 46) });
+        var logo = new PictureBox { Image = _headerIcon, SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(22, 14, 46, 46) };
+        logo.MouseUp += HandleLogoClick;
+        header.Controls.Add(logo);
         header.Controls.Add(new Label { Text = "PrintFlow 2", ForeColor = Color.White, Font = new Font(Font.FontFamily, 16, FontStyle.Bold), AutoSize = true, Location = new Point(84, 13) });
         header.Controls.Add(new Label { Text = "内置 PDF 预览 · 统一打印设置 · 批量任务可追踪", ForeColor = Color.FromArgb(190, 202, 222), AutoSize = true, Location = new Point(86, 44) });
         Controls.Add(header);
@@ -95,6 +99,80 @@ public sealed class MainForm : Form
         root.Controls.Add(BuildQueuePanel(), 0, 0);
         root.Controls.Add(BuildPreviewPanel(), 1, 0);
         root.Controls.Add(BuildSettingsPanel(), 2, 0);
+    }
+
+    private void HandleLogoClick(object? sender, MouseEventArgs e)
+    {
+        if (e.Button != MouseButtons.Left || sender is not Control logo ||
+            !logo.ClientRectangle.Contains(e.Location)) return;
+
+        var now = Environment.TickCount64;
+        if (now - _lastLogoClick > 1500) _logoClicks = 0;
+        _lastLogoClick = now;
+        if (++_logoClicks < 5) return;
+
+        _logoClicks = 0;
+        ShowB501Card();
+    }
+
+    private void ShowB501Card()
+    {
+        using var titleFont = new Font(Font.FontFamily, 20F, FontStyle.Bold);
+        using var card = new Form
+        {
+            Text = "PrintFlow · 隐藏彩蛋",
+            Icon = _appIcon,
+            Font = Font,
+            ClientSize = new Size(390, 174),
+            AutoScaleMode = AutoScaleMode.Font,
+            BackColor = Color.FromArgb(25, 40, 68),
+            ForeColor = Color.White,
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            StartPosition = FormStartPosition.CenterParent,
+            MaximizeBox = false,
+            MinimizeBox = false,
+            ShowInTaskbar = false
+        };
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 3,
+            Padding = new Padding(20, 16, 20, 14)
+        };
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 55));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 45));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.Controls.Add(new Label
+        {
+            Text = "HUST_NDT_B501",
+            Font = titleFont,
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter
+        }, 0, 0);
+        layout.Controls.Add(new Label
+        {
+            Text = "B501 收到。愿你的每一页都一次打印成功。",
+            ForeColor = Color.FromArgb(199, 216, 255),
+            Dock = DockStyle.Fill,
+            TextAlign = ContentAlignment.MiddleCenter
+        }, 0, 1);
+        var close = new Button
+        {
+            Text = "收到",
+            DialogResult = DialogResult.OK,
+            AutoSize = true,
+            Anchor = AnchorStyles.None,
+            BackColor = Color.FromArgb(46, 97, 220),
+            ForeColor = Color.White,
+            FlatStyle = FlatStyle.Flat
+        };
+        close.FlatAppearance.BorderSize = 0;
+        layout.Controls.Add(close, 0, 2);
+        card.Controls.Add(layout);
+        card.AcceptButton = close;
+        card.CancelButton = close;
+        card.ShowDialog(this);
     }
 
     private Control BuildQueuePanel()

@@ -1,5 +1,5 @@
 #define AppName "PrintFlow"
-#define AppVersion "2.3.0"
+#define AppVersion "2.3.1"
 #define AppExeName "PrintFlow.exe"
 
 [Setup]
@@ -34,7 +34,7 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 Source: "release\PrintFlow-v{#AppVersion}-win-x64\PrintFlow.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "release\PrintFlow-v{#AppVersion}-win-x64\使用说明.txt"; DestDir: "{app}"; Flags: ignoreversion
-Source: "release\PrintFlow-v{#AppVersion}-win-x64\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "release\PrintFlow-v2.3.0-win-x64\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "third-party\*"; DestDir: "{app}\third-party"; Flags: ignoreversion recursesubdirs
 
