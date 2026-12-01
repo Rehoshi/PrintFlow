@@ -6,11 +6,13 @@ PrintFlow 2 是面向 Windows 10/11 x64 的桌面程序，可批量预览和打�
 
 ## 直接使用
 
-从 [GitHub Releases](https://github.com/Rehoshi/PrintFlow/releases/latest) 获取 Windows x64 版本。便携版解压后直接双击 `PrintFlow.exe`。
+从 [GitHub Releases](https://github.com/Rehoshi/PrintFlow/releases/latest) 获取 Windows x64 版本。首次下载建议选标准安装版（`-Setup.exe`），也可以选标准便携版（`-portable.zip`），解压后双击 `PrintFlow.exe`。这两个版本自带 .NET。
 
 安装版会创建开始菜单入口，可选桌面快捷方式，并支持从 Windows 设置中卸载。
 
-已安装 .NET 10 Desktop Runtime（Windows x64）的电脑可以使用名称以 `-lite.zip` 结尾的轻量版。标准安装版和便携版已内置 .NET。
+已安装 .NET 10 Desktop Runtime（Windows x64）的电脑可以使用名称以 `-lite.zip` 结尾的轻量版。
+
+如需回退到加入 Office 导入之前的版本，可下载 [2.2.0 标准便携版](https://github.com/Rehoshi/PrintFlow/releases/tag/v2.2.0-legacy)。该版本支持 PDF 和图片，自带 .NET。
 
 导入 Office 文件时，程序调用对应的桌面应用生成临时 PDF，再将内容放入预览和打印队列。Excel 沿用现有打印区域和分页。改动源文件后，请移除旧条目并重新导入。转换失败时可查看该条目的错误信息，或在 Office 中手动导出 PDF。
 
