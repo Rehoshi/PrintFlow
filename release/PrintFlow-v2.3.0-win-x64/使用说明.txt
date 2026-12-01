@@ -1,0 +1,14 @@
+﻿PrintFlow 2.3.0（Windows x64）
+
+便携版请先解压，再双击 PrintFlow.exe。标准版自带 .NET。
+轻量包需要先安装 Microsoft .NET 10 Desktop Runtime（Windows x64）。
+
+支持 PDF、JPG/JPEG、PNG、BMP、TIF/TIFF。
+导入 DOCX、PPTX、XLSX 需要安装对应的桌面版 Microsoft Office。
+Office 文件导入时在本地转为临时 PDF。修改原文件后，请移除旧条目并重新导入。
+Excel 按工作簿的打印区域和分页导出。批量打印前请先检查预览。
+转换失败时可选中该条目查看原因，或在原应用中导出为 PDF 后重新添加。
+
+“重试失败项”只重试确定尚未送出页面的文件。
+“待核对”表示可能已有页面送入队列。请检查 Windows 打印队列和出纸情况。
+日志位于 %LOCALAPPDATA%\PrintFlow\print-history.log。

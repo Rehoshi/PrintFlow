@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PrintFlow.App/PrintFlow.App.csproj" />
+  <Project Path="PrintFlow.SmokeTests/PrintFlow.SmokeTests.csproj" />
+</Solution>

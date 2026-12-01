@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>PrintFlow</AssemblyName>
+    <RootNamespace>PrintFlow</RootNamespace>
+    <Version>2.3.0</Version>
+    <ApplicationIcon>../assets/PrintFlow.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PDFtoImage" Version="5.4.0" />
+    <EmbeddedResource Include="../assets/PrintFlow.png" LogicalName="PrintFlow.HeaderIcon.png" />
+  </ItemGroup>
+
+</Project>

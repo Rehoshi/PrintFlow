@@ -1,0 +1,21 @@
+﻿PrintFlow 2.1 third-party notices
+=================================
+
+PDFtoImage 5.4.0
+Copyright David Sungaila and contributors.
+License: MIT
+Source: https://github.com/sungaila/PDFtoImage
+
+SkiaSharp 4.150.1
+Copyright Microsoft Corporation and contributors.
+License: MIT
+Source: https://github.com/mono/SkiaSharp
+
+bblanchon.PDFium.Win32 152.0.7961
+Copyright Benoît Blanchon and PDFium contributors.
+License: Apache-2.0 and upstream PDFium component licenses.
+Source: https://github.com/bblanchon/pdfium-binaries
+
+.NET 10 runtime
+Copyright Microsoft Corporation.
+License information: https://github.com/dotnet/runtime
